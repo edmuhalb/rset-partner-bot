@@ -247,8 +247,25 @@ function handleApiError(ctx, error) {
   ctx.reply('Произошла ошибка. Попробуйте позже.');
 }
 
-bot.launch();
-console.log('Partner bot started');
+// Webhook mode for Render (free Web Service), polling for local dev
+const WEBHOOK_URL = process.env.WEBHOOK_URL; // e.g. https://partner-bot-xxx.onrender.com
+const PORT = process.env.PORT || 3000;
+
+if (WEBHOOK_URL) {
+  const path = `/webhook/${BOT_TOKEN}`;
+  bot.launch({
+    webhook: {
+      domain: WEBHOOK_URL,
+      path,
+      port: PORT,
+    },
+  });
+  console.log(`Partner bot started (webhook on port ${PORT})`);
+} else {
+  // Local dev — polling mode
+  bot.launch();
+  console.log('Partner bot started (polling)');
+}
 
 process.once('SIGINT', () => bot.stop('SIGINT'));
 process.once('SIGTERM', () => bot.stop('SIGTERM'));
