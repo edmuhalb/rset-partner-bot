@@ -1,0 +1,12 @@
+{
+  "name": "partner-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "telegraf": "^4.16.0",
+    "axios": "^1.7.0"
+  }
+}
